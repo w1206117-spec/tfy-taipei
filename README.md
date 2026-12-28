@@ -6,4 +6,4 @@
 - `app.js`：店家列表、試算、複製並前往 LINE
 - `styles.css`：外觀
 
-店家的 `price` 是 `null` 時，網站會顯示「請洽人員報價」。
+價格欄位的寫法寫在 `data.js` 最上面。`qrcode.js` 是產生 QR 的現成程式（MIT 授權），不用改。

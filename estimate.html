@@ -17,17 +17,18 @@
 <div class="age">本站僅供滿 18 歲人士瀏覽</div>
 <header><a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">蒂芬妮國際娛樂</a><nav aria-label="主選單"><a href="index.html">首頁</a><a href="venues.html">店家</a><a href="estimate.html" aria-current=page>試算訂位</a><a href="guide.html">消費須知</a><a href="recruit.html">招募</a></nav></header>
 <main>
-<section class="band"><h1>試算訂位</h1><p class="soft">填好後按按鈕，資料會自動複製並開啟官方 LINE。收到人員回覆才算訂位成功。</p>
+<section class="band"><h1>試算訂位</h1><p class="soft">填好後按按鈕，手機會直接開啟官方 LINE 並帶入內容；用電腦的話，掃 QR 就能接到手機。收到人員回覆才算訂位成功。</p>
 <div class="two"><form id="form" class="f" novalidate>
 <label class="w">店家<select id="venue"></select></label>
 <div class="any f w" hidden><label>總預算<input id="budget" placeholder="例如 2 萬以內"></label><label>地區<select id="area"><option>都可以</option><option>中山區</option><option>大安區</option><option>松山區</option></select></label><label class="w">喜歡的氣氛<input id="mood" placeholder="例如 熱鬧唱歌、安靜聊天"></label></div>
-<label>客人人數<input id="guests" type="number" min="1" max="99" value="4" inputmode="numeric"></label>
+<label class="w" hidden>檯費類型<select id="kind"></select></label>
+<label>男客人數<input id="men" type="number" min="0" max="99" value="4" inputmode="numeric"></label>
+<label>女客人數<input id="women" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
 <label>公關人數<input id="hosts" type="number" min="0" max="99" value="4" inputmode="numeric"></label>
 <label>消費時間<select id="hours"></select></label>
-<label class="red" hidden>其中紅牌<input id="reds" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
 <label>日期<input id="date" type="date" required></label>
 <label>抵達時間<input id="time" type="time"></label>
-<label class="w">稱呼<input id="name" placeholder="例如 陳先生" required></label>
+<label class="w">稱呼<input id="name" maxlength="40" placeholder="例如 陳先生" required></label>
 <label class="w">備註<textarea id="note" rows="3" placeholder="慶生、公司聚會、第一次來"></textarea></label>
 <label class="ck w"><input id="adult" type="checkbox">同行者皆已滿 18 歲</label></form>
 <div class="sum"><h2>預估金額</h2><div id="rows"></div><strong id="total" aria-live="polite"></strong><p id="hint" class="soft"></p>
@@ -35,6 +36,7 @@
 <details><summary>查看要傳送的內容</summary><pre id="out"></pre></details></div></div></section>
 </main>
 <footer class="band"><p class="warn">禁止酒駕　未滿十八歲禁止飲酒</p><p id="company">蒂芬妮男女傳國際娛樂</p><p class="soft">飲酒後請搭乘計程車或請代駕。店家資訊與費用以當日確認為準。</p></footer>
+<script src="qrcode.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
