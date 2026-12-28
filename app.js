@@ -76,15 +76,18 @@ function feeList(v) {
 
 // 店家頁
 if ($('list')) {
-  let area = '全部';
+  let area = '全部', type = '全部';
+  const names = { 全部: '全部店型', 制服: '制服店', 禮服: '禮服店', 便服: '便服店', 男模: '男模會館' };
   const draw = () => {
     const q = val('q').toLowerCase();
-    $('tabs').innerHTML = ['全部', ...AREAS, '男模會館'].map(a => `<button class="btn" aria-pressed="${a === area}" data-a="${a}">${a}</button>`).join('');
-    $('list').innerHTML = VENUES.filter(v => (area === '全部' || v.area === area || v.kind === area) && (v.name + v.area + v.addr).toLowerCase().includes(q))
-      .map(v => `<div class="v"><div><h2>${v.name}</h2><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('台北市' + v.area + v.addr)}" target="_blank" rel="noopener">${v.area}${v.addr}</a><p class="soft">${v.hours || '營業時間請洽人員'}</p><p>${rates(v).map(([k, r]) => `${k} ${per10(r)}／10 分鐘`).join('<br>')}</p></div><a class="btn" href="estimate.html?v=${v.id}" aria-label="試算訂位 ${v.name}">試算訂位</a><details><summary>收費明細</summary><div class="fees">${feeList(v)}</div></details></div>`).join('')
-      || '<p>找不到符合的店家，換個店名或路名試試。</p>';
+    $('tabs').innerHTML = ['全部', ...AREAS].map(a => `<button class="btn" aria-pressed="${a === area}" data-a="${a}">${a === '全部' ? '全部地區' : a}</button>`).join('');
+    $('types').innerHTML = Object.keys(names).map(t => `<button class="btn" aria-pressed="${t === type}" data-t="${t}">${names[t]}</button>`).join('');
+    $('list').innerHTML = VENUES.filter(v => (area === '全部' || v.area === area) && (type === '全部' || v.type.includes(type)) && (v.name + v.area + v.addr).toLowerCase().includes(q))
+      .map(v => `<div class="v"><div><h2>${v.name}</h2><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('台北市' + v.area + v.addr)}" target="_blank" rel="noopener">${v.area}${v.addr}</a>${v.type.length ? `<p class="tag">${v.type.map(t => names[t]).join('・')}${v.mode ? '｜' + v.mode : ''}</p>` : ''}<p class="soft">${v.hours || '營業時間請洽人員'}</p><p>${rates(v).map(([k, r]) => `${k} ${per10(r)}／10 分鐘`).join('<br>')}</p></div><a class="btn" href="estimate.html?v=${v.id}" aria-label="試算訂位 ${v.name}">試算訂位</a><details><summary>收費明細</summary><div class="fees">${feeList(v)}</div></details></div>`).join('')
+      || '<p>找不到符合的店家，換個地區、店型或店名試試。</p>';
   };
   $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { area = b.dataset.a; draw(); } };
+  $('types').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.t; draw(); } };
   $('q').oninput = draw; draw();
 }
 
@@ -111,7 +114,7 @@ function estimate(v, { men, women, hosts, hours, kind, day }) {
 
 // 試算訂位頁
 if ($('form')) {
-  $('venue').innerHTML = '<option value="any">不挑店家，幫我推薦</option>' + [...AREAS, '男模會館'].map(a => `<optgroup label="${a}">${VENUES.filter(v => (v.kind || v.area) === a).map(v => `<option value="${v.id}">${v.name}｜${v.addr}</option>`).join('')}</optgroup>`).join('');
+  $('venue').innerHTML = '<option value="any">不挑店家，幫我推薦</option>' + [...AREAS, '男模會館'].map(a => `<optgroup label="${a}">${VENUES.filter(v => (v.kind || v.area) === a).map(v => `<option value="${v.id}">${v.name}${v.type.length ? `（${v.type.join('／')}）` : ''}｜${v.addr}</option>`).join('')}</optgroup>`).join('');
   for (let h = 1; h <= 6; h += .5) $('hours').add(new Option(h + ' 小時', h, h === 2, h === 2));
   const d = new Date(), pad = n => String(n).padStart(2, '0');
   $('date').min = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
