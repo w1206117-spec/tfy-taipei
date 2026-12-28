@@ -20,7 +20,7 @@
 <section class="band"><h1>試算訂位</h1><p class="soft">填好後按按鈕，手機會直接開啟官方 LINE 並帶入內容；用電腦的話，掃 QR 就能接到手機。收到人員回覆才算訂位成功。</p>
 <div class="two"><form id="form" class="f" novalidate>
 <label class="w">店家<select id="venue"></select></label>
-<div class="any f w" hidden><label>總預算<input id="budget" placeholder="例如 2 萬以內"></label><label>地區<select id="area"><option>都可以</option><option>中山區</option><option>大安區</option><option>松山區</option></select></label><label class="w">喜歡的氣氛<input id="mood" placeholder="例如 熱鬧唱歌、安靜聊天"></label></div>
+<div class="any f w" hidden><label>地區<select id="area"><option>都可以</option><option>中山區</option><option>大安區</option><option>松山區</option></select></label><label>喜歡的氣氛<input id="mood" placeholder="例如 熱鬧唱歌、安靜聊天"></label></div>
 <label class="w" hidden>檯費類型<select id="kind"></select></label>
 <label>男客人數<input id="men" type="number" min="0" max="99" value="4" inputmode="numeric"></label>
 <label>女客人數<input id="women" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
@@ -29,6 +29,7 @@
 <label>日期<input id="date" type="date" required></label>
 <label>抵達時間<input id="time" type="time"></label>
 <label class="w">稱呼<input id="name" maxlength="40" placeholder="例如 陳先生" required></label>
+<label class="w">預算需求（選填）<input id="budget" maxlength="60" placeholder="例如 2 萬以內、希望含酒水"></label>
 <label class="w">備註<textarea id="note" rows="3" placeholder="慶生、公司聚會、第一次來"></textarea></label>
 <label class="ck w"><input id="adult" type="checkbox">同行者皆已滿 18 歲</label></form>
 <div class="sum"><h2>預估金額</h2><div id="rows"></div><strong id="total" aria-live="polite"></strong><p id="hint" class="soft"></p>

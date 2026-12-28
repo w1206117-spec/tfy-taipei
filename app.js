@@ -6,7 +6,7 @@ const label = v => `${v.name}（${v.area}${v.addr}）`;
 
 // 頁尾公司資料
 $('company').innerHTML = [COMPANY.name, COMPANY.taxId && '統一編號：' + COMPANY.taxId, COMPANY.address && '地址：' + COMPANY.address,
-  `官方 LINE：<a href="https://line.me/R/ti/p/${encodeURIComponent(COMPANY.line)}">${COMPANY.line}</a>`,
+  `官方 LINE：<a href="https://line.me/R/ti/p/${encodeURIComponent(COMPANY.line)}">${COMPANY.line}</a>（點擊左方直接加入）`,
   COMPANY.instagram && `Instagram：<a href="https://www.instagram.com/${COMPANY.instagram}/">@${COMPANY.instagram}</a>`].filter(Boolean).join('<br>');
 
 const AREAS = [...new Set(VENUES.map(v => v.area))];
@@ -155,10 +155,10 @@ if ($('form')) {
       : any ? '告訴我們預算和喜歡的氣氛，人員會推薦店家並報價。' : '';
     const when = $('date').value ? $('date').value.replaceAll('-', '/') + `（${'日一二三四五六'[day]}）` : '未定';
     text = ['【蒂芬妮訂位需求】', `店家：${any ? '不挑店家，請推薦' : label(v)}`,
-      ...(any ? [`總預算：${val('budget') || '未填'}`, `地區：${val('area')}`, `喜歡的氣氛：${val('mood') || '未填'}`] : []),
+      ...(any ? [`地區：${val('area')}`, `喜歡的氣氛：${val('mood') || '未填'}`] : []),
       `日期：${when} ${$('time').value}`.trim(), `人數：男客 ${n.men} 位、女客 ${n.women} 位，公關 ${n.hosts} 位${kinds.length ? `（${n.kind}）` : ''}`, `時間：${n.hours} 小時`,
       ...(e ? ['—', ...e.rows.map(r => `${r[0]}：${cash(r[1])}`), ...(e.missing.length ? [`另計：${e.missing.join('、')}`] : []), `預估合計：${cash(e.total)}${more}`, '酒水未計入，以店家確認為準', '—'] : []),
-      `稱呼：${val('name') || '未填'}`, `備註：${val('note') || '無'}`, `同行者皆滿 18 歲：${$('adult').checked ? '是' : '未確認'}`].join('\n');
+      `預算需求：${val('budget') || '未填'}`, `稱呼：${val('name') || '未填'}`, `備註：${val('note') || '無'}`, `同行者皆滿 18 歲：${$('adult').checked ? '是' : '未確認'}`].join('\n');
     $('out').textContent = text;
   };
   if (location.hash.startsWith('#d=')) { try { $('kind').dataset.want = unpack(location.hash.slice(3)).kind || ''; } catch {} }
