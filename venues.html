@@ -17,7 +17,9 @@
 <div class="age">本站僅供滿 18 歲人士瀏覽</div>
 <header><a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">蒂芬妮國際娛樂</a><nav aria-label="主選單"><a href="index.html">首頁</a><a href="venues.html" aria-current=page>店家</a><a href="estimate.html">試算訂位</a><a href="guide.html">消費須知</a><a href="recruit.html">招募</a></nav></header>
 <main>
-<section class="band"><h1>合作店家</h1><p class="soft">點地址開啟地圖，點「試算訂位」會帶入這間店。營業時間與包廂狀況以店家當日回覆為準。</p><div class="tools"><div id="tabs" class="tabs"></div><div id="types" class="tabs"></div><input id="q" type="search" placeholder="搜尋店名或路名" aria-label="搜尋店名或路名"></div><div id="list" aria-live="polite"></div></section>
+<section class="band"><h1>合作店家</h1><p class="soft">營業時間、價格與包廂狀況，以店家當日回覆為準。</p>
+<div class="filter"><label class="w">搜尋<input id="q" type="search" placeholder="輸入店名或路名"></label><label>地區<select id="farea"></select></label><label>店型<select id="ftype"></select></label><div class="count w"><span id="count" role="status"></span><button id="clear" type="button" hidden>清除條件</button></div></div>
+<div id="list"></div></section>
 </main>
 <footer class="band"><p class="warn">禁止酒駕　未滿十八歲禁止飲酒</p><p id="company">蒂芬妮男女傳國際娛樂</p><p class="soft">飲酒後請搭乘計程車或請代駕。店家資訊與費用以當日確認為準。</p></footer>
 <script src="data.js"></script>

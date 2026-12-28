@@ -20,7 +20,15 @@
 <section class="band"><h1>人員招募</h1><p class="soft">開放兩種職務，皆須滿 18 歲，在合作店內工作。工作不含性服務，也不外派到店外。</p>
 <div class="two"><div class="job"><h2>酒店公關</h2><p>店內接待、陪同聊天、帶動包廂氣氛。</p></div><div class="job"><h2>男模店公關</h2><p>店內接待、陪同聊天、活動與節目互動。</p></div></div></section>
 <section class="band deep"><div class="two"><div><h2>面試前先問清楚</h2><ul><li>實際上班的店家、地點和時段</li><li>薪資怎麼算、哪天發薪</li><li>抽成和所有扣款項目，請對方寫下來</li><li>離職方式，有沒有違約條款</li></ul><p>證件只需當場核對年齡，不要交給任何人保管。遇到要求先付押金、先借款或拍私密照，請直接拒絕。</p></div>
-<div><h2>應徵</h2><form id="jform" class="f" novalidate><label>暱稱<input id="jname" required></label><label>職務<select id="jrole"><option>酒店公關</option><option>男模店公關</option></select></label><label class="w">可上班時間<input id="jtime" placeholder="例如 週四到週六晚上"></label><label class="w">想先了解的事<textarea id="jnote" rows="3"></textarea></label><label class="ck w"><input id="jadult" type="checkbox">我已滿 18 歲</label></form><button class="btn main wide" id="jgo" type="button">複製並前往 LINE</button><p id="jmsg" role="status"></p></div></div></section>
+<div><h2>應徵資料</h2><p class="soft">為了方便安排面談，請簡單填寫。</p><form id="jform" class="f" novalidate>
+<label>想了解的工作<select id="jrole"><option>女公關</option><option>男公關</option></select></label><label>面試與上班地點<select id="jplace"><option value="">請選擇</option><option>台北酒店</option><option>台中酒店</option></select></label>
+<label>姓名或暱稱<input id="jname" maxlength="30" required></label><label>年齡<input id="jage" type="number" min="18" max="99" inputmode="numeric" required></label>
+<label>身高（公分）<input id="jheight" required type="number" min="100" max="230" inputmode="numeric"></label><label>體重（公斤）<input id="jweight" required type="number" min="30" max="200" inputmode="numeric"></label>
+<label>目前居住地<input id="jcity" maxlength="30" placeholder="縣市或行政區就好"></label><label>最快上班日期<input id="jstart" type="date"></label>
+<label class="w">方便聯絡時間<input id="jtime" maxlength="60" placeholder="例如 平日下午 2 點後"></label>
+<label class="w">相關經驗<select id="jexp"><option>沒有經驗</option><option>有經驗</option></select></label>
+<label class="w">想先了解的事（選填）<textarea id="jnote" rows="3" maxlength="150"></textarea></label>
+<label class="ck w"><input id="jadult" type="checkbox">我已滿 18 歲</label></form><button class="btn main wide" id="jgo" type="button">複製並前往 LINE</button><p id="jmsg" role="status"></p><p><b>照片</b>：進入 LINE 後再傳，一般生活照就可以。請勿傳送證件照或私密照片。</p><p class="soft">這個網站不會儲存你填的資料，內容只會由你自己傳到官方 LINE，僅供面試聯繫使用。</p></div></div></section>
 </main>
 <footer class="band"><p class="warn">禁止酒駕　未滿十八歲禁止飲酒</p><p id="company">蒂芬妮男女傳國際娛樂</p><p class="soft">飲酒後請搭乘計程車或請代駕。店家資訊與費用以當日確認為準。</p></footer>
 <script src="qrcode.js"></script>

@@ -76,19 +76,30 @@ function feeList(v) {
 
 // 店家頁
 if ($('list')) {
-  let area = '全部', type = '全部';
-  const names = { 全部: '全部店型', 制服: '制服店', 禮服: '禮服店', 便服: '便服店', 男模: '男模會館' };
+  const GROUPS = [['禮服', '禮服店'], ['便服', '便服店'], ['制服+禮服', '制服＋禮服店'], ['制服', '制服店'], ['男模', '男模會館'], ['', '其他']];
+  const group = v => v.type.join('+');
+  const hitQ = v => (v.name + v.area + v.addr).toLowerCase().includes(val('q').toLowerCase());
+  const hitA = v => !val('farea') || v.area === val('farea');
+  const hitT = v => !val('ftype') || v.type.includes(val('ftype'));
+  const fill = (id, all, items, count) => { const keep = $(id).value; $(id).innerHTML = `<option value="">${all}（${count('')}）</option>` + items.map(([k, t]) => `<option value="${k}">${t}（${count(k)}）</option>`).join(''); $(id).value = keep; };
+  const card = v => `<article class="card"><p class="tag"><span>${v.area}</span>${v.mode ? `<span>${v.mode}</span>` : ''}</p><h3>${v.name}</h3>
+    <a class="addr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('台北市' + v.area + v.addr)}" target="_blank" rel="noopener">${v.addr}</a>
+    <p class="hours">${v.hours ? v.hours.replace(/；/g, '<br>') : '營業時間請洽人員'}</p>
+    <div class="price">${rates(v).map(([k, r]) => `<div><span>${k}</span><span><b>${per10(r)}</b>／10 分鐘</span></div>`).join('')}</div>
+    <details><summary>收費明細</summary><div class="fees">${feeList(v)}</div></details>
+    <a class="btn main" href="estimate.html?v=${v.id}" aria-label="試算訂位 ${v.name}">試算訂位</a></article>`;
   const draw = () => {
-    const q = val('q').toLowerCase();
-    $('tabs').innerHTML = ['全部', ...AREAS].map(a => `<button class="btn" aria-pressed="${a === area}" data-a="${a}">${a === '全部' ? '全部地區' : a}</button>`).join('');
-    $('types').innerHTML = Object.keys(names).map(t => `<button class="btn" aria-pressed="${t === type}" data-t="${t}">${names[t]}</button>`).join('');
-    $('list').innerHTML = VENUES.filter(v => (area === '全部' || v.area === area) && (type === '全部' || v.type.includes(type)) && (v.name + v.area + v.addr).toLowerCase().includes(q))
-      .map(v => `<div class="v"><div><h2>${v.name}</h2><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('台北市' + v.area + v.addr)}" target="_blank" rel="noopener">${v.area}${v.addr}</a>${v.type.length ? `<p class="tag">${v.type.map(t => names[t]).join('・')}${v.mode ? '｜' + v.mode : ''}</p>` : ''}<p class="soft">${v.hours || '營業時間請洽人員'}</p><p>${rates(v).map(([k, r]) => `${k} ${per10(r)}／10 分鐘`).join('<br>')}</p></div><a class="btn" href="estimate.html?v=${v.id}" aria-label="試算訂位 ${v.name}">試算訂位</a><details><summary>收費明細</summary><div class="fees">${feeList(v)}</div></details></div>`).join('')
-      || '<p>找不到符合的店家，換個地區、店型或店名試試。</p>';
+    fill('farea', '全部地區', AREAS.map(a => [a, a]), k => VENUES.filter(v => hitQ(v) && hitT(v) && (!k || v.area === k)).length);
+    fill('ftype', '全部店型', GROUPS.filter(g => g[0] && !g[0].includes('+')), k => VENUES.filter(v => hitQ(v) && hitA(v) && (!k || v.type.includes(k))).length);
+    const hits = VENUES.filter(v => hitQ(v) && hitA(v) && hitT(v));
+    $('count').textContent = `符合條件 ${hits.length} 間`;
+    $('clear').hidden = !(val('q') || val('farea') || val('ftype'));
+    $('list').innerHTML = GROUPS.map(([k, t]) => { const g = hits.filter(v => group(v) === k); return g.length ? `<section class="group"><h2>${t}<small>${g.length} 間</small></h2><div class="cards">${g.map(card).join('')}</div></section>` : ''; }).join('')
+      || '<p>找不到符合的店家，換個條件試試。</p>';
   };
-  $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { area = b.dataset.a; draw(); } };
-  $('types').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.t; draw(); } };
-  $('q').oninput = draw; draw();
+  $('q').oninput = $('farea').onchange = $('ftype').onchange = draw;
+  $('clear').onclick = () => { $('q').value = $('farea').value = $('ftype').value = ''; draw(); };
+  draw();
 }
 
 // 試算：每項都是 [名稱, [最低, 最高]]；沒資料的項目列入 missing
@@ -169,9 +180,17 @@ if ($('jform')) {
   restore($('jform'));
   $('jform').onsubmit = e => e.preventDefault();
   $('jgo').onclick = () => {
-    if (!val('jname')) { $('jmsg').textContent = '請填寫暱稱。'; return $('jname').focus(); }
-    if (!$('jadult').checked) { $('jmsg').textContent = '須滿 18 歲才能應徵。'; return $('jadult').focus(); }
-    toLine(['【蒂芬妮應徵】', `暱稱：${val('jname')}`, `職務：${val('jrole')}`, `可上班時間：${val('jtime') || '未填'}`, `想先了解：${val('jnote') || '無'}`, '已滿 18 歲：是'].join('\n'), $('jmsg'), $('jform'));
+    const age = Math.floor(+val('jage')), stop = (id, tip) => { $('jmsg').textContent = tip; $(id).focus(); };
+    if (!val('jplace')) return stop('jplace', '請選擇面試與上班地點。');
+    if (!val('jname')) return stop('jname', '請填寫姓名或暱稱。');
+    if (!age) return stop('jage', '請填寫年齡。');
+    if (age < 18) return stop('jage', '須滿 18 歲才能應徵。');
+    if (!(+val('jheight') >= 100 && +val('jheight') <= 230)) return stop('jheight', '請填寫身高（公分）。');
+    if (!(+val('jweight') >= 30 && +val('jweight') <= 200)) return stop('jweight', '請填寫體重（公斤）。');
+    if (!$('jadult').checked) return stop('jadult', '請確認已滿 18 歲。');
+    toLine(['【蒂芬妮應徵】', `想了解的工作：${val('jrole')}`, `面試／上班地點：${val('jplace')}`, `姓名／暱稱：${val('jname')}`, `年齡：${age}（已滿 18 歲）`, `身高／體重：${val('jheight')} 公分／${val('jweight')} 公斤`,
+      `目前居住地：${val('jcity') || '未填'}`, `方便聯絡時間：${val('jtime') || '未填'}`, `相關經驗：${val('jexp')}`, `最快可上班日期：${val('jstart').replaceAll('-', '/') || '未填'}`,
+      `想先了解：${val('jnote') || '無'}`, '照片：稍後在這裡傳送'].join('\n'), $('jmsg'), $('jform'));
   };
 }
 }
