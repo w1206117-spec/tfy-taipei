@@ -1,3 +1,11 @@
+# 純靜態網站：不需要建置指令，直接發佈整個資料夾
 [build]
-  command = "mkdir -p dist/assets && cp index.html guide.html venues.html estimate.html recruit.html styles.css app.js manus-routes.json dist/ && cp assets/tiffany-logo.png dist/assets/tiffany-logo.png"
-  publish = "dist"
+  command = ""
+  publish = "."
+
+# 舊版留下的說明文件不公開
+[[redirects]]
+  from = "/NETLIFY-DEPLOY.md"
+  to = "/"
+  status = 301
+  force = true
