@@ -40,5 +40,5 @@ html{scroll-padding-top:84px}
 input:not([type=checkbox]),select{height:48px;max-width:100%}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 .qa .key{color:var(--gold);font-weight:700;font-size:19px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.relax img{display:block;width:100%;height:min(720px,calc(100vh - 100px));object-fit:cover}
-@media(max-width:760px){nav a{flex:1 1 auto;padding:17px 0;font-size:13px}.relax img{height:calc(100svh - 190px);min-height:380px;object-position:58% 50%}}
+.relax img{display:block;width:100%;height:auto;max-height:860px;object-fit:cover;object-position:100% 50%}
+@media(max-width:760px){nav a{flex:1 1 auto;padding:17px 0;font-size:13px}.relax img{height:330px}}
